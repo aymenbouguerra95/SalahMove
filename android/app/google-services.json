@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1060301713443",
+    "project_id": "salahmove-6c4bd",
+    "storage_bucket": "salahmove-6c4bd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1060301713443:android:14a9366ff3c3f02c9b4196",
+        "android_client_info": {
+          "package_name": "com.example.daily_sport_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDC5tciQytN1Gvckw1Vjp1cHlOcqqt4ZMk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

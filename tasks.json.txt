@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "title": "30 دقيقة مشي",
+    "description": "حافظ على نشاطك اليومي",
+    "type": "easy",
+    "isDone": false
+  },
+  {
+    "id": "2",
+    "title": "10 Push-ups",
+    "description": "تقوية عضلات الذراعين",
+    "type": "medium",
+    "isDone": false
+  },
+  {
+    "id": "3",
+    "title": "Stretching",
+    "description": "تمدد الجسم بعد التمارين",
+    "type": "hard",
+    "isDone": false
+  }
+]
