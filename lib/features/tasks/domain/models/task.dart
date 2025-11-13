@@ -3,14 +3,14 @@ class Task {
   final String title;
   final String description;
   final bool isDone;
-  final String difficulty; // "easy", "medium", "hard"
+  final String type; // "easy", "medium", "hard"
 
   Task({
     required this.id,
     required this.title,
     required this.description,
     this.isDone = false,
-    required this.difficulty,
+    required this.type,
   });
 
   factory Task.fromMap(Map<String, dynamic> map) {
@@ -19,7 +19,7 @@ class Task {
       title: map['title'] ?? '',
       description: map['description'] ?? '',
       isDone: map['isDone'] ?? false,
-      difficulty: map['difficulty'] ?? 'easy',
+      type: map['type'] ?? 'easy',
     );
   }
 
@@ -29,7 +29,7 @@ class Task {
       'title': title,
       'description': description,
       'isDone': isDone,
-      'difficulty': difficulty,
+      'type': type,
     };
   }
 }

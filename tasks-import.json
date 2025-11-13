@@ -1,0 +1,98 @@
+{
+    "__collection__": {
+      "tasks": {
+        "task1": {
+          "id": "13",
+          "title": "تمارين الإحماء البسيطة",
+          "description": "10 تمارين إحماء لمدة 5 دقائق - تحضير العضلات للمجهود",
+          "type": "easy",
+          "isDone": false
+        },
+        "task2": {
+          "id": "2",
+          "title": "تمارين التمدد",
+          "description": "تمارين مطابقة لجميع عضلات الجسم لتحسين المرونة",
+          "type": "easy", 
+          "isDone": false
+        },
+        "task3": {
+          "id": "3",
+          "title": "تمارين التنفس",
+          "description": "تمارين تنفس عميق لتحسين التركيز والاسترخاء",
+          "type": "easy",
+          "isDone": false
+        },
+        "task4": {
+          "id": "4", 
+          "title": "تمارين القوة الأساسية",
+          "description": "15 دقيقة تمارين قوة متوسطة لبناء العضلات",
+          "type": "medium",
+          "isDone": false
+        },
+        "task5": {
+          "id": "5",
+          "title": "تمارين الكارديو",
+          "description": "20 دقيقة مشي سريع أو جري خفيف لتحسين اللياقة",
+          "type": "medium",
+          "isDone": false
+        },
+        "task6": {
+          "id": "6",
+          "title": "تمارين التوازن",
+          "description": "تمارين تحسين التوازن والثبات وتحسين التنسيق",
+          "type": "medium",
+          "isDone": false
+        },
+        "task7": {
+          "id": "7",
+          "title": "تمارين متقدمة",
+          "description": "30 دقيقة تمارين عالية الكثافة لحرق الدهون",
+          "type": "hard",
+          "isDone": false
+        },
+        "task8": {
+          "id": "8",
+          "title": "تمارين التحمل",
+          "description": "45 دقيقة تمارين تحمل قوية لتحسين اللياقة العامة",
+          "type": "hard",
+          "isDone": false
+        },
+        "task9": {
+          "id": "9",
+          "title": "تمارين متكاملة",
+          "description": "ساعة كاملة تمارين شاملة للجسم بكافة المستويات",
+          "type": "hard",
+          "isDone": false
+        },
+        "task10": {
+          "id": "10",
+          "title": "تمارين اليوجا",
+          "description": "تمارين يوجا لتحسين المرونة والاسترخاء",
+          "type": "easy",
+          "isDone": false
+        },
+        "task11": {
+          "id": "11", 
+          "title": "تمارين البيلاتس",
+          "description": "تمارين بيلاتس لتقوية العضلات الأساسية",
+          "type": "medium",
+          "isDone": false
+        },
+        "task12": {
+          "id": "12",
+          "title": "تمارين HIIT",
+          "description": "تمارين متقطعة عالية الكثافة لنتائج سريعة",
+          "type": "hard",
+          "isDone": false
+        },
+        "task13": {
+  "id": "13",
+  "title": "تمارين جديدة",
+  "description": "وصف التمرين الجديد",
+  "type": "easy",
+  "isDone": false
+}
+
+      }
+    }
+  }

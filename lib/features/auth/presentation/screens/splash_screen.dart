@@ -1,4 +1,4 @@
-import 'package:daily_sport_app/features/tasks/presentation/screens/home_screen.dart';
+import 'package:daily_sport_app/features/tasks/presentation/screens/main_navigation.dart'; // ← أضف هذا
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'login_screen.dart';
@@ -82,9 +82,10 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     if (!mounted) return;
 
     if (isLoggedIn) {
+      // ✅ التغيير هنا فقط
       Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => const HomeScreen()));
+          MaterialPageRoute(builder: (_) => const MainNavigation())); // ← غيّرت من HomeScreen إلى MainNavigation
     } else {
       Navigator.pushReplacement(
           context,
@@ -101,9 +102,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF1B5E20), // Dark green
-              Color(0xFF2E7D32), // Medium green
-              Color(0xFF43A047), // Light green
+              Color(0xFF1B5E20),
+              Color(0xFF2E7D32),
+              Color(0xFF43A047),
             ],
           ),
         ),
@@ -187,7 +188,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                 opacity: _fadeAnimation,
                 child: Column(
                   children: [
-                    // Animated dots
                     AnimatedBuilder(
                       animation: _dotsController,
                       builder: (context, child) {
@@ -228,7 +228,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                     
                     const SizedBox(height: 24),
                     
-                    // Loading text
                     Text(
                       'جاري التحميل...',
                       style: TextStyle(

@@ -1,8 +1,11 @@
+import 'package:daily_sport_app/features/ads/presentation/widgets/banner_ad_widget.dart';
 import 'package:daily_sport_app/features/auth/domain/viewmodels/auth_viewmodel.dart';
 import 'package:daily_sport_app/features/prayer_time/domain/viewmodels/prayer_time_viewmodel.dart';
 import 'package:daily_sport_app/features/tasks/domain/viewmodels/task_viewmodel.dart';
+import 'package:daily_sport_app/features/tasks/presentation/screens/taskListScreen.dart';
 import 'package:daily_sport_app/features/tasks/presentation/widgets/DifficultyCard.dart';
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -14,17 +17,23 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final prayerVM = Provider.of<PrayerTimeViewModel>(context, listen: false);
-      prayerVM.loadPrayerTimes();
-    });
-  }
+void initState() {
+  super.initState();
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final prayerVM = Provider.of<PrayerTimeViewModel>(context, listen: false);
+    final taskVM = Provider.of<TaskViewModel>(context, listen: false);
+    
+    prayerVM.loadPrayerTimes();
+    taskVM.fetchTasks(); // ← هذا مهم
+  });
+}
 
   @override
   Widget build(BuildContext context) {
     final taskVM = Provider.of<TaskViewModel>(context);
+    print("Easy tasks: ${taskVM.easyTasks.length}");
+print("Medium tasks: ${taskVM.mediumTasks.length}");
+print("Hard tasks: ${taskVM.hardTasks.length}");
     final prayerVM = Provider.of<PrayerTimeViewModel>(context);
     final authVM = Provider.of<AuthViewModel>(context, listen: false);
 
@@ -59,7 +68,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
+                
               ],
+              
             ),
           ),
         ),
@@ -144,7 +155,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         if (prayerVM.isha != null)
                           _buildPrayerTile('العشاء', prayerVM.isha!, taskVM, now, 4, currentPrayerIndex, Icons.bedtime),
                         const SizedBox(height: 20),
+                         // ✅ ADD AD HERE - Best placement!
+                      BannerAdWidget(
+                        adSize: AdSize.banner,
+                        showBackground: true,
+                      ),
                       ],
+                      
+                      
+                     
                     ),
                   ),
                 ),
@@ -163,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Logout Button
-          Material(
+          /*Material(
             color: Colors.white.withOpacity(0.2),
             borderRadius: BorderRadius.circular(12),
             child: InkWell(
@@ -175,6 +194,33 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.all(12),
                 child: Icon(
                   Icons.logout,
+                  color: Colors.white,
+                  size: 24,
+                ),
+              ),
+            ),
+          ),*/
+          
+          // Test Notification Button (for testing only)
+          Material(
+            color: Colors.orange.withOpacity(0.3),
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () {
+                final prayerVM = Provider.of<PrayerTimeViewModel>(context, listen: false);
+                prayerVM.testNotification();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('تم إرسال إشعار تجريبي!'),
+                    backgroundColor: Colors.green,
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                child: Icon(
+                  Icons.notifications_active,
                   color: Colors.white,
                   size: 24,
                 ),
@@ -259,8 +305,10 @@ class _HomeScreenState extends State<HomeScreen> {
               fontWeight: FontWeight.w500,
             ),
           ),
+          
         ],
       ),
+      
     );
   }
 
@@ -476,25 +524,62 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             DifficultyCard(
-              title: 'سهل',
-              tasks: taskVM.easyTasks,
-              colors: Colors.green.shade400,
-              nb: 1,
-            ),
+  title: 'سهل',
+  tasks: taskVM.easyTasks,
+  colors: Colors.green.shade400,
+  nb: 1,
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TaskListScreen(
+          tasks: taskVM.easyTasks,
+          title: 'سهل',
+        ),
+      ),
+    );
+  },
+),
+
             const SizedBox(height: 12),
             DifficultyCard(
-              title: 'متوسط',
-              tasks: taskVM.mediumTasks,
-              colors: Colors.orange.shade400,
-              nb: 3,
-            ),
-            const SizedBox(height: 12),
-            DifficultyCard(
-              title: 'صعب',
-              tasks: taskVM.hardTasks,
-              colors: Colors.red.shade400,
-              nb: 5,
-            ),
+  title: 'متوسط',
+  tasks: taskVM.mediumTasks,
+  colors: Colors.orange.shade400,
+  nb: 2,
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TaskListScreen(
+          tasks: taskVM.mediumTasks,
+          title: 'متوسط',
+        ),
+      ),
+    );
+  },
+),
+const SizedBox(height: 12),
+DifficultyCard(
+  title: 'صعب',
+  tasks: taskVM.hardTasks,
+  colors: Colors.red.shade400,
+  nb: 3,
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TaskListScreen(
+          tasks: taskVM.hardTasks,
+          title: 'صعب',
+        ),
+      ),
+    );
+  },
+),
+
+            
+            
           ],
         ),
         actions: [
